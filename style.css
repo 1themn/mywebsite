@@ -20,7 +20,7 @@ body {
 }
 
 main {
-  max-width: 900px;
+  max-width: 1000px;
   margin: auto;
   padding: 48px 32px 24px;
 }
@@ -309,7 +309,6 @@ footer {
   padding-left: 16px;
   padding-bottom: 24px;
 }
-
 .event-body img,
 .education-item img {
   width: 76px;
@@ -318,7 +317,6 @@ footer {
   border-radius: 5px;
   background: var(--surface);
 }
-
 .event p {
   color: var(--text);
 }
