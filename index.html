@@ -14,7 +14,7 @@
   </head>
   <body>
     <main>
-      <nav classite-nav" aria-label="Main navigation">
+      <nav class="site-nav" aria-label="Main navigation">
         <a href="#journey">Journey</a>
         <a href="#bio">Bio</a>
         <a href="#skills">Skills</a>
@@ -43,12 +43,7 @@
       <section id="bio">
         <h2>bio</h2>
         <p>
-          Mohammednaeem Patel is a software engineering student at Centennial College with interests
-          in deep learning, mathematics, and computational systems. He enjoys understanding how
-          things work at a low level and often implements systems from scratch to explore their
-          underlying mathematical and computational foundations. His current interests include
-          language modeling, automatic differentiation, parallel computing, and high-performance
-          computing.
+          Mohammednaeem Patel is a software engineering student at Centennial College interested in the mathematical and computational foundations of deep learning. He enjoys building systems from scratch, from automatic differentiation engines to language models, to understand how they work beyond the abstractions provided by existing libraries. His current interests include neural network architectures, numerical computing, and the efficient execution of machine learning workloads.
         </p>
       </section>
 
@@ -99,8 +94,7 @@
               <div>
                 <h3>Centennial College · Mathematics Tutor</h3>
                 <p>
-                  I help students work through calculus, statistics, linear algebra and algebra, breaking down
-                  problems and exploring different solution methods.
+                  I provide individual and group tutoring in calculus, linear algebra, statistics, and algebra. I help students break down complex problems, identify gaps in their understanding, and explore alternative solution methods, with an emphasis on developing independent mathematical reasoning rather than simply arriving at an answer.
                 </p>
               </div>
             </div>
@@ -113,8 +107,7 @@
               <div>
                 <h3>Loblaw Companies Limited · Retail Associate</h3>
                 <p>
-                  I work with the store team to support daily operations, inventory and customer
-                  service.
+                  I support daily store operations, inventory management, and customer service while working closely with the team in a fast-paced retail environment. The role has strengthened my ability to prioritize competing responsibilities, communicate effectively, and solve everyday problems independently.
                 </p>
               </div>
             </div>
@@ -129,8 +122,7 @@
               <div>
                 <h3>Language modeling</h3>
                 <p>
-                  I am exploring language models from bigrams to Transformers, working toward
-                  recreating GPT-2.
+                  I began with a character-level bigram model trained on US city names to understand how language can be modeled through probabilities. I have since been exploring embeddings, neural network architectures, backpropagation, and attention mechanisms, working toward understanding and recreating GPT-2 from scratch.
                 </p>
               </div>
             </div>
@@ -143,8 +135,7 @@
               <div>
                 <h3>Automatic differentiation</h3>
                 <p>
-                  I built MnGrad to understand computational graphs, gradient accumulation and
-                  backpropagation.
+                  I wanted to understand what happens behind a call to backward() in a deep learning framework. Building MnGrad helped me connect the chain rule with computational graphs, topological sorting, and gradient accumulation, and understand how these concepts come together when training neural networks.
                 </p>
               </div>
             </div>
@@ -157,8 +148,7 @@
               <div>
                 <h3>Numerical computation</h3>
                 <p>
-                  I developed MathVision and InfiniteGrid to explore numerical algorithms,
-                  coordinate transformations and performance optimization.
+                  Building MathVision and InfiniteGrid allowed me to explore how mathematical equations and coordinate systems can be represented computationally. I became particularly interested in numerical contour extraction, adaptive grid rendering, and how eliminating unnecessary computations can significantly improve performance.
                 </p>
               </div>
             </div>
@@ -171,8 +161,7 @@
               <div>
                 <h3>Search algorithms</h3>
                 <p>
-                  I built a competitive simulation to compare BFS, DFS, UCS and A* using performance
-                  benchmarks.
+                  I explored classical search algorithms by placing two autonomous agents in a competitive snake environment. Comparing BFS, DFS, Uniform Cost Search, and A* helped me understand how search strategies, heuristics, and computational cost influence decision-making in a dynamically changing environment.
                 </p>
               </div>
             </div>
@@ -188,15 +177,27 @@
           <div>
             <h3>Centennial College</h3>
             <p>Software Engineering Technology – Artificial Intelligence (Advanced Diploma)</p>
+            <p>My studies focus on artificial intelligence, intelligence and modeling/simulations, and software engineering. Coursework in deep learning, supervised and unsupervised learning, data structures and algorithms, Linux operating systems, and linear algebra and statistics provides a foundation for my independent work in neural networks and computational software.</p>
             <small>Toronto, Canada · Expected April 2027 · GPA 4.2/4.5</small>
           </div>
         </article>
 
         <article class="education-item">
-          <img src="assets/organizations/school.png" alt="">
+          <img src="assets/organizations/school.png" alt="CBSE logo">
+        
           <div>
-            <h3>High school</h3>
-            <p class="muted">School name, location and graduation year to be added.</p>
+            <h3>Central Board of Secondary Education (CBSE)</h3>
+            <p>High School</p>
+        
+            <p>
+              Developed a strong foundation in mathematics and sciences,
+              with an emphasis on calculus, applied mathematics, classical
+              and modern physics, and chemistry. Studying literature and
+              developing leadership skills, analytical
+              thinking, communication, and problem-solving abilities.
+            </p>
+        
+            <small>Bharuch, Gujarat, India · June 2020 – May 2024</small>
           </div>
         </article>
       </section>
@@ -209,8 +210,7 @@
           <div>
             <h3><a href="https://github.com/1themn/mngrad" target="_blank">MnGrad</a></h3>
             <p>
-              A reverse-mode automatic differentiation engine and neural network framework built
-              from scratch in Python, with gradient validation against PyTorch.
+              A reverse-mode automatic differentiation engine and modular neural network framework implemented from scratch in Python. It supports dynamic computational graphs, chain-rule-based backpropagation, gradient accumulation, configurable network architectures, and gradient descent. Gradient computations are validated against PyTorch, with graph visualization tools to inspect the underlying operations.
             </p>
             <small>Python · Autograd · Neural networks</small>
           </div>
@@ -221,8 +221,7 @@
           <div>
             <h3><a href="https://github.com/1themn/language-model-from-scratch" target="_blank">Language Model from Scratch <small>— ongoing</small></a></h3>
             <p>
-              Exploring character-level language models, from bigrams and MLPs to WaveNet-inspired
-              architectures and Transformers, with the goal of recreating GPT-2.
+              An ongoing implementation of language models from scratch, beginning with probabilistic bigrams and MLPs trained on US city names. The project explores weight initialization, activation functions, manual backpropagation, WaveNet-inspired architectures, and Transformers, with the long-term goal of recreating GPT-2 and understanding its underlying mathematical operations.
             </p>
             <small>PyTorch · Deep learning · NLP</small>
           </div>
@@ -236,9 +235,7 @@
           <div>
             <h3><a href="https://github.com/1themn/MathVision" target="_blank">MathVision</a></h3>
             <p>
-              An interactive mathematical computation engine for explicit and implicit equations,
-              using Marching Squares and candidate-cell filtering. Achieved over 50× speedup in a
-              tested workload.
+              An interactive engine for parsing and visualizing explicit and implicit mathematical equations using Python, NumPy, and SymPy. It uses Marching Squares and numerical interpolation for contour extraction. Optimizing the algorithm through candidate-cell filtering reduced measured implicit equation computation time from approximately 158 ms to 3 ms in a tested workload.
             </p>
             <small>NumPy · SymPy · Numerical computing</small>
           </div>
@@ -249,8 +246,7 @@
           <div>
             <h3><a href="https://github.com/1themn/InfiniteGrid" target="_blank">InfiniteGrid</a></h3>
             <p>
-              A custom Cartesian rendering engine with adaptive grid spacing, cursor-centered
-              zooming and dynamic panning.
+              A custom 2D Cartesian rendering engine built from scratch in Python without external graphing libraries. It implements bidirectional coordinate transformations, cursor-anchored zooming, dynamic panning, and adaptive grid spacing using 1–2–5 interval scaling. Viewport-based rendering minimizes unnecessary calculations and maintains responsive interactions across zoom levels.
             </p>
             <small>Python · Computational geometry</small>
           </div>
@@ -261,8 +257,7 @@
           <div>
             <h3><a href="https://github.com/1themn/snake-rl" target="_blank">Snake Duel</a></h3>
             <p>
-              A competitive two-agent simulation for implementing and benchmarking BFS, DFS, UCS and
-              A* search algorithms.
+              A two-agent snake simulation for evaluating BFS, DFS, Uniform Cost Search, and A* under dynamic conditions. Agents navigate obstacles and recalculate paths as the environment changes. A benchmarking system compares execution time, nodes explored, path length, and win rates to investigate the trade-offs between search efficiency and competitive performance.
             </p>
             <small>Python · Algorithms · Benchmarking</small>
           </div>
@@ -273,9 +268,8 @@
         <h2>writing &amp; notes</h2>
       
         <p>
-          A place for mathematical derivations, technical explanations
-          and things I learn along the way.
-        </p>
+          A collection of mathematical derivations, technical notes, and experiments documenting what I learn while exploring deep learning and computational systems. These writings focus on understanding the ideas behind implementations, rather than just using existing tools.
+        </p><br>
       
         <article class="project">
           <img src="assets/blogs/image.png" alt="First blog">
@@ -288,8 +282,7 @@
             </h3>
       
             <p>
-              Exploring character-level language modeling through
-              bigrams, probability distributions, and neural networks.
+              The first part of my language modeling journey, exploring how character-level bigrams can generate new US city names. I walk through probability distributions, sampling, negative log-likelihood, and the transition from a count-based model to a trainable neural network.
             </p>
       
             <small>December 2026 · Deep learning · NLP</small>
