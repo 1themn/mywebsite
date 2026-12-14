@@ -1,7 +1,7 @@
 
 // All available blogs
 const blogs = {
-    "makemore": "blogs/makemore/makemore.md"
+    "makemore": "blogs/language-model-from-scratch/lm-from-scratch.md"
 };
 
 const params = new URLSearchParams(window.location.search);
