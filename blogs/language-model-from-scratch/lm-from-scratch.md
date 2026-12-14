@@ -1,5 +1,7 @@
 # Language Model from Scratch - [Code](https://github.com/1themn/language-model-from-scratch)
 
+![Bigram count matrix generated from the notebook](lm.png)
+
 ## The idea
 
 The idea behind this character-level generative model is that sequences of characters in a word like
