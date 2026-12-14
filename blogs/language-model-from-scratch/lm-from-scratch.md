@@ -1,6 +1,6 @@
 # Language Model from Scratch - [Code](https://github.com/1themn/language-model-from-scratch)
 
-![Bigram count matrix generated from the notebook](lm.png)
+![hero](lm.png)
 
 ## The idea
 
@@ -240,6 +240,7 @@ $$
 -\log P(\text{chicago})
 = -\sum_{(a,b)\in\text{bigrams of chicago}}\log P(b\mid a)
 $$
+![hero](log.png)
 
 We do the same thing for every word in the dataset and add their log-likelihoods together.
 
@@ -340,6 +341,8 @@ The softmax function is:
 $$
 \operatorname{softmax}(z_i)=\frac{e^{z_i}}{\sum_{j=1}^{K}e^{z_j}}
 $$
+
+![hero](softmax.png)
 
 From the probability matrix, we could calculate the mean negative log-likelihood and try to match our original negative log-likelihood, which was based on the actual occurrence counts.
 
