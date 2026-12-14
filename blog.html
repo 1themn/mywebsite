@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="style.css">
 
     <!-- Markdown renderer -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 
     <!-- HTML sanitizer -->
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
@@ -23,6 +23,7 @@
     <!-- Mathematical equations -->
     <script>
         window.MathJax = {
+            startup: { typeset: false },
             tex: {
                 inlineMath: [['$', '$']],
                 displayMath: [['$$', '$$']]

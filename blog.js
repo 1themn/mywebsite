@@ -1,13 +1,28 @@
 
 // All available blogs
 const blogs = {
-    "makemore": "blogs/language-model-from-scratch/lm-from-scratch.md"
+    "lm": "blogs/language-model-from-scratch/lm-from-scratch.md"
 };
 
 const params = new URLSearchParams(window.location.search);
-const blogName = params.get("post") || "makemore";
+const blogName = params.get("post") || "lm";
 
-const filePath = blogs[blogName];
+const filePath = blogs[blogName === "makemore" ? "lm" : blogName];
+
+// Keep TeX escapes and aligned row breaks intact until MathJax reads them.
+const displayMath = {
+    name: "displayMath",
+    level: "block",
+    tokenizer(source) {
+        const match = /^\$\$[ \t]*\r?\n[\s\S]*?\n\$\$[ \t]*(?:\r?\n|$)/.exec(source);
+        if (match) return { type: "displayMath", raw: match[0] };
+    },
+    renderer({ raw }) {
+        const block = document.createElement("div");
+        block.textContent = raw;
+        return block.outerHTML;
+    }
+};
 
 async function loadBlog() {
     const content = document.getElementById("blog-content");
@@ -26,9 +41,9 @@ async function loadBlog() {
         const markdown = await response.text();
 
         // Convert Markdown into HTML
-        content.innerHTML = DOMPurify.sanitize(
-            marked.parse(markdown)
-        );
+        content.textContent = markdown;
+        const parser = new marked.Marked({ extensions: [displayMath] });
+        content.innerHTML = DOMPurify.sanitize(parser.parse(markdown));
 
         // Fix relative image paths
         content.querySelectorAll("img").forEach(img => {
@@ -36,17 +51,24 @@ async function loadBlog() {
             img.src = new URL(img.getAttribute("src"), base).href;
         });
 
-        // Highlight code blocks
-        content.querySelectorAll("pre code").forEach(block => {
-            hljs.highlightElement(block);
-        });
-
-        // Render mathematical equations
-        await MathJax.typesetPromise([content]);
-
     } catch (error) {
-        content.textContent = error.message;
+        if (!content.textContent.trim() || content.textContent.trim() === "Loading...") {
+            content.textContent = error.message;
+        }
+        console.error(error);
+        return;
     }
+
+    // Optional enhancements must never replace the article with an error.
+    try {
+        await MathJax.startup.promise;
+        await MathJax.typesetPromise([content]);
+    } catch (error) {
+        console.error("Math rendering failed", error);
+    }
+    content.querySelectorAll("pre code").forEach(block => {
+        window.hljs?.highlightElement(block);
+    });
 }
 
 loadBlog();
