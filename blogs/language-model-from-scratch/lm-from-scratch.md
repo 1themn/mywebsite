@@ -12,10 +12,30 @@ C h i c a g o
 
 tell us something about which characters are likely to follow one another. This means that 'C' is the first character in the sequence, followed by 'h', and so on. Let's take 'Boston' and 'Houston', and we can see the 'ton' part of the sequence tells us that 't' is followed by 'o', which is followed by 'n', and that the word is likely to end at the letter 'n'.
 
-There are about 31K words in the dataset, so we have tons of such structures to model.
+There are about 31K words in the original dataset, so we have tons of such structures to model. Before using them, I convert the words to lowercase, remove periods and commas, normalize accented letters, exclude names containing numbers, and remove duplicates. I keep spaces, hyphens and apostrophes.
 
 ```python
-words = open('uscities.txt', "r").read().splitlines()
+import unicodedata
+
+words = open('uscities.txt', encoding='utf-8').read().splitlines()
+
+cleaned = []
+
+for word in words:
+    word = word.lower().strip()
+
+    if any(c.isdigit() for c in word):
+        continue
+
+    word = unicodedata.normalize('NFKD', word)
+    word = word.encode('ascii', 'ignore').decode('ascii')
+
+    word = word.replace('.', '').replace(',', '')
+
+    cleaned.append(word)
+
+# Remove duplicates while preserving order
+words = list(dict.fromkeys(cleaned))
 ```
 
 ```python
@@ -23,7 +43,7 @@ len(words)
 ```
 
 ```text
-31257
+20920
 ```
 
 ## Bigram
@@ -33,18 +53,18 @@ We take pairs of characters in a word to determine what character is likely to f
 For example:
 
 ```
-C h i c a g o
+c h i c a g o
   h i c a g o
 
-(C,h) (h,i) (i,c) (c,a) (a,g) (g,o)
+(c,h) (h,i) (i,c) (c,a) (a,g) (g,o)
 ```
 
 Now we introduce a start and end token that's going to tell us the start of the word and the end of the word.
 
 ```
-<S>  C  h  i  c  a  g  o  <E>
+<S>  c  h  i  c  a  g  o  <E>
 
-(<S>, C), (C, h), (h, i), (i, c),
+(<S>, c), (c, h), (h, i), (i, c),
 (c, a), (a, g), (g, o), (o, <E>)
 ```
 
@@ -60,30 +80,26 @@ for w in words[:]:
         print(ch1,ch2)
 ```
 
-One of the largest occurring pairs is `('e', '<E>')`, which occurs 6,074 times. All these words end with 'e', and another piece of useful information would be the starting letter. The starting pair `('<S>', 'S')` occurs 2,947 times. Another important combination would be `('l', 'l')` and `('o', 'n')`, which occur 5,167 and 5,156 times respectively. This tells us that 'l' and 'n' are common characters to follow 'l' and 'o', respectively.
+One of the largest occurring pairs is `('e', '<E>')`, which occurs 4,129 times. All these words end with 'e', and another piece of useful information would be the starting letter. The starting pair `('<S>', 's')` occurs 2,054 times. Another important combination would be `('l', 'l')` and `('o', 'n')`, which occur 3,623 and 3,132 times respectively. This tells us that 'l' and 'n' are common characters to follow 'l' and 'o', respectively.
 
 The occurrence of these pairs could be visualized using Matplotlib.
 
 We can also store these counts in a PyTorch tensor where the row represents the first character and the column represents the second character.
 
-We could use another special token instead of `<S>` and `<E>`, which represents both of these tokens. I used `#`, but `.` could also work (as long as it isn't already in our vocabulary).
+We could use another special token instead of `<S>` and `<E>`, which represents both of these tokens. I used `.`, which is no longer in our vocabulary after preprocessing.
 
 Now the grid looks like this (a simplified representation):
 
-| Previous / Current | # | a | b | c | ... | x | y | z |
+| Previous / Current | . | a | b | c | ... | x | y | z |
 |---|---|---|---|---|---|---|---|---|
-| # | ## | #a | #b | #c | ... | #x | #y | #z |
-| a | a# | aa | ab | ac | ... | ax | ay | az |
-| b | b# | ba | bb | bc | ... | bx | by | bz |
-| c | c# | ca | cb | cc | ... | cx | cy | cz |
+| . | .. | .a | .b | .c | ... | .x | .y | .z |
+| a | a. | aa | ab | ac | ... | ax | ay | az |
+| b | b. | ba | bb | bc | ... | bx | by | bz |
+| c | c. | ca | cb | cc | ... | cx | cy | cz |
 | ... | ... | ... | ... | ... | ... | ... | ... | ... |
-| z | z# | za | zb | zc | ... | zx | zy | zz |
+| z | z. | za | zb | zc | ... | zx | zy | zz |
 
 We got rid of some redundant space by using a single token to represent both the start and end of a word. Each cell in the grid stores the occurrence count of that bigram pair.
-
-```python
-words = [word.lower() for word in words]
-```
 
 ```python
 import torch
@@ -96,7 +112,7 @@ N = torch.zeros(len(chars)+1,len(chars)+1, dtype=torch.int32)
 
 ```python
 stoi={s:i+1 for i,s in enumerate(chars)}
-stoi['#']=0
+stoi['.']=0
 ```
 
 ```python
@@ -105,14 +121,14 @@ itos = {i:s for s,i in stoi.items()}
 
 ```python
 for w in words[:]:
-    chs = ['#'] + list(w) + ['#']
+    chs = ['.'] + list(w) + ['.']
     for ch1, ch2 in zip(chs,chs[1:]):
         ix1 = stoi[ch1]
         ix2 = stoi[ch2]
         N[ix1,ix2]+=1
 ```
 
-There are 43 unique characters in the dataset, including spaces, punctuation, digits and accented letters. With our special token, we have a vocabulary of 44 characters and a 44 × 44 count matrix.
+There are 29 unique characters in the preprocessed dataset, including spaces, hyphens and apostrophes. With our special token, we have a vocabulary of 30 characters and a 30 × 30 count matrix.
 
 ```python
 import matplotlib.pyplot as plt
@@ -122,8 +138,8 @@ import matplotlib.pyplot as plt
 ```python
 plt.figure(figsize=(30,30))
 plt.imshow(N, cmap='Blues') 
-for i in range(44):
-    for j in range(44):
+for i in range(30):
+    for j in range(30):
         chstr = itos[i] + itos[j]
         plt.text(j, i, chstr, ha="center", va="bottom", color='gray') 
         plt.text(j, i, N[i, j].item(), ha="center", va="top", color='gray')
@@ -134,9 +150,9 @@ plt.axis ('off');
 
 ## Sampling from the model
 
-By looking at the previous character, we can calculate the probabilities of the next character and sample that from the model. Now the current character is going to be our previous character for the next character. When the model samples our special token (i.e. `#`), we stop. That would give us our generated sequence.
+By looking at the previous character, we can calculate the probabilities of the next character and sample that from the model. Now the current character is going to be our previous character for the next character. When the model samples our special token (i.e. `.`), we stop. That would give us our generated sequence.
 
-Initially, we could start with `#`, whose index is 0, and we are going to look at the first row, which gives us the occurrence counts of all the starting characters.
+Initially, we could start with `.`, whose index is 0, and we are going to look at the first row, which gives us the occurrence counts of all the starting characters.
 
 $$
 P = \frac{\text{individual count}}{\text{sum of counts in the row}}
@@ -157,19 +173,19 @@ itos[ix]
 ```
 
 ```text
-'w'
+'d'
 ```
 
-For example, if the model samples 'w' as the first letter:
+For example, if the model samples 'd' as the first letter:
 
 ```
-# → w
-    w → ?
+. → d
+    d → ?
 ```
 
-Now we could look at where 'w' is followed by the rest of the vocabulary. We repeat the same process again, but now instead of `#`, we use 'w' as the previous character, and we could calculate the probabilities of all the pairs occurring again and sample the next character.
+Now we could look at where 'd' is followed by the rest of the vocabulary. We repeat the same process again, but now instead of `.`, we use 'd' as the previous character, and we could calculate the probabilities of all the pairs occurring again and sample the next character.
 
-Again, we keep doing this until the model samples `#` as the next character. That would tell us that the sequence is complete.
+Again, we keep doing this until the model samples `.` as the next character. That would tell us that the sequence is complete.
 
 Another way of doing this efficiently would be if we had a probability matrix/tensor with all the probabilities calculated. We can use that and eliminate the part where we keep calculating the probabilities. We now directly sample the index from the corresponding row of the probability matrix and map the index back to a character.
 
@@ -201,14 +217,14 @@ for i in range(5):
 ```
 
 ```text
-wnoroarmile#
-eprdenan melillesher rockeagleovirefadanwe#
-wen#
-t#
-ngre#
+sovalairile gat pary.
+st.
+igarky.
+ca.
+pangh.
 ```
 
-The first sequence I got was `wnoroarmile#`. We started with `#`, and the program came to an end when the next `#` showed up.
+The first sequence I got was `sovalairile gat pary`. We started with `.`, and the program came to an end when the next `.` showed up.
 
 My first impression of the "generated" words would be: what a terrible model! It's mainly because we are sampling from probabilities that only depend on the previous character. There are no weights to learn more complex relationships between these characters. I will implement more complex models for that in the project later.
 
@@ -224,9 +240,9 @@ The probability of this word being generated can be calculated by multiplying th
 
 $$
 \begin{aligned}
-P(\text{chicago}) ={}& P(c\mid\#) P(h\mid c) P(i\mid h)\\
+P(\text{chicago}) ={}& P(c\mid.) P(h\mid c) P(i\mid h)\\
 &\cdot P(c\mid i) P(a\mid c) P(g\mid a)\\
-&\cdot P(o\mid g) P(\#\mid o)
+&\cdot P(o\mid g) P(.\mid o)
 \end{aligned}
 $$
 
@@ -249,7 +265,7 @@ log_likelihood =0
 
 n=0
 for w in words:
-    chs = ['#'] + list(w) + ['#']
+    chs = ['.'] + list(w) + ['.']
     for ch1, ch2 in zip(chs,chs[1:]):
         ix1 = stoi[ch1]
         ix2 = stoi[ch2]
@@ -266,15 +282,15 @@ print(nll/n)
 ```
 
 ```text
-log_likelihood=tensor(-807560.2500)
-nll=tensor(807560.2500)
-tensor(2.5512)
+log_likelihood=tensor(-572723.9375)
+nll=tensor(572723.9375)
+tensor(2.5665)
 ```
 
-The number I have is 807,560.25. So I would just take the mean over all the bigrams, and we will get a much better number to deal with: **2.55**.
+The number I have is 572,723.9375. So I would just take the mean over all the bigrams, and we will get a much better number to deal with: **2.57**.
 
 $$
-\text{Mean NLL} = \frac{807560.25}{316538} \approx 2.5512
+\text{Mean NLL} = \frac{572723.9375}{223156} \approx 2.5665
 $$
 
 We could treat this number as the baseline loss and try to match it while training the neural net.
@@ -288,7 +304,7 @@ Let's take the first word ('new york') and split its bigrams into `xs` and `ys`.
 ```python
 xs, ys = [],[]
 for w in words[:1]:
-    chs = ['#'] + list(w) + ['#']
+    chs = ['.'] + list(w) + ['.']
     for ch1, ch2 in zip(chs,chs[1:]):
         ix1 = stoi[ch1]
         ix2 = stoi[ch2]
@@ -301,15 +317,15 @@ ys = torch.tensor(ys)
 ```
 
 ```text
-xs = tensor([0, 24, 15, 33, 1, 35, 25, 28, 21])
-ys = tensor([24, 15, 33, 1, 35, 25, 28, 21, 0])
+xs = tensor([ 0, 17,  8, 26,  1, 28, 18, 21, 14])
+ys = tensor([17,  8, 26,  1, 28, 18, 21, 14,  0])
 ```
 
-Essentially, what we are trying to do is calculate the probabilities, but `xs` here is a vector with nine elements. In order to get the desired matrix size, we can treat the inputs as categories and one-hot encode them to a 9 × 44 matrix, where 44 is how many characters we have in our vocabulary.
+Essentially, what we are trying to do is calculate the probabilities, but `xs` here is a vector with nine elements. In order to get the desired matrix size, we can treat the inputs as categories and one-hot encode them to a 9 × 30 matrix, where 30 is how many characters we have in our vocabulary.
 
 ```python
 import torch.nn.functional as F
-xenc = F.one_hot(xs,num_classes=44).float()
+xenc = F.one_hot(xs,num_classes=30).float()
 ```
 
 ![One-hot encoded input for New York](one-hot.png)
@@ -319,7 +335,7 @@ Initially, the matrix multiplication is going to look like this:
 ```
 xenc @ W → logits → softmax → probabilities
 
-(9 × 44) @ (44 × 44) → (9 × 44)
+(9 × 30) @ (30 × 30) → (9 × 30)
 ```
 
 Initially, the weight matrix is going to be initialized randomly. We can use `torch.randn`, which gives us random floating-point numbers sampled from a standard normal distribution.
@@ -327,10 +343,10 @@ Initially, the weight matrix is going to be initialized randomly. We can use `to
 ```python
 import torch.nn.functional as F
 g = torch.Generator().manual_seed(89)
-W = torch.randn((44,44), generator=g, requires_grad=True)
+W = torch.randn((30,30), generator=g, requires_grad=True)
 
 # forward pass
-xenc = F.one_hot(xs,num_classes=44).float()
+xenc = F.one_hot(xs,num_classes=30).float()
 logits = xenc @ W
 counts = logits.exp()
 probs = counts/counts.sum(1,keepdim=True)
@@ -352,7 +368,7 @@ loss
 ```
 
 ```text
-tensor(4.5098, grad_fn=<NegBackward0>)
+tensor(4.1712, grad_fn=<NegBackward0>)
 ```
 
 Initially, the NLL is going to be higher, so we could treat it as loss and try to minimize it by performing backpropagation and updating the weights using gradient descent.
@@ -373,7 +389,7 @@ Now we can do the same thing for all the bigrams in the dataset.
 xs, ys = [],[]
 num = 0
 for w in words:
-    chs = ['#'] + list(w) + ['#']
+    chs = ['.'] + list(w) + ['.']
     for ch1, ch2 in zip(chs,chs[1:]):
         ix1 = stoi[ch1]
         ix2 = stoi[ch2]
@@ -387,17 +403,17 @@ ys = torch.tensor(ys)
 ```
 
 ```text
-316538
+223156
 ```
 
 ```python
-W = torch.randn((44,44), generator=g, requires_grad=True)
+W = torch.randn((30,30), generator=g, requires_grad=True)
 ```
 
 ```python
 for i in range(100):
     # forward pass
-    xenc = F.one_hot(xs,num_classes=44).float()
+    xenc = F.one_hot(xs,num_classes=30).float()
     logits = xenc @ W
     counts = logits.exp()
     probs = counts/counts.sum(1,keepdim=True)
@@ -412,14 +428,14 @@ print(loss.item())
 ```
 
 ```text
-2.595632314682007
+2.597806692123413
 ```
 
 Here, I also add a small L2 regularization term to the loss.
 
 Once we get a probability matrix that is very similar to the original probabilities, we could try sampling and generating new US city names from the neural net.
 
-My minimized loss went down to **2.596**, including the regularization term, and the original mean NLL was **2.55**.
+My minimized loss went down to **2.598**, including the regularization term, and the original mean NLL was **2.57**.
 
 ## Comparing the predictions
 
@@ -433,7 +449,7 @@ for i in range(5):
     ix =0
     while True:
         # p = P[ix]
-        xenc = F.one_hot(torch.tensor([ix]),num_classes=44).float()
+        xenc = F.one_hot(torch.tensor([ix]),num_classes=30).float()
         logits = xenc @ W
         counts = logits.exp()
         probs = counts/counts.sum(1,keepdim=True)
@@ -447,21 +463,21 @@ for i in range(5):
 **Neural network generated:**
 
 ```text
-wnoroarmór2eeprdenan melillesher rock,agle6ey cfad'ówe#
-wen#
-t#
-ngre#
-kúerring#
+sovalairile g-xnixoy.
+st.
+igarky.
+ca.
+pangh.
 ```
 
 **Original probability-based model:**
 
 ```text
-wnoroarmile#
-eprdenan melillesher rockeagleovirefadanwe#
-wen#
-t#
-ngre#
+sovalairile gat pary.
+st.
+igarky.
+ca.
+pangh.
 ```
 
 There's not much difference in those two, which should be expected, as we are trying to learn similar next-character probabilities. And maybe this is all we could do anyways with a bigram model.
