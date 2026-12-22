@@ -1,6 +1,7 @@
 
 // All available blogs
 const blogs = {
+    "mngrad": "blogs/autograd_from_scratch/mngrad-from-scratch.md",
     "lm": "blogs/language-model-from-scratch/lm-from-scratch.md"
 };
 
