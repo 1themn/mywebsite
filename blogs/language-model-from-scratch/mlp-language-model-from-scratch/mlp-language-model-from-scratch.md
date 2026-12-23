@@ -46,7 +46,7 @@ The size of the hidden layer is a hyperparameter, and the output layer is of siz
 
 This is pretty much the approach from the paper that I am going to use, without its optional direct connection from the embeddings to the output layer.
 
-[Neural network architecture from the paper (Figure 1)](https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf)
+![Neural network architecture from the paper (Figure 1)](nn.png)
 
 ## Building the dataset
 
