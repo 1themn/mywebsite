@@ -10,8 +10,8 @@ const params = new URLSearchParams(window.location.search);
 const post = params.get("post") || "bm";
 const filePath = blogs[post];
 
-if (post === "bm" || post === "mlp") {
-    const backLink = document.querySelector(".blog-container > a");
+const backLink = document.querySelector(".blog-container > a");
+if (backLink && (post === "bm" || post === "mlp")) {
     backLink.href = "language-model.html";
     backLink.textContent = "← All parts of Language Model from Scratch";
 }
