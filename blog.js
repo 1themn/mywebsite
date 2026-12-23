@@ -10,12 +10,6 @@ const params = new URLSearchParams(window.location.search);
 const post = params.get("post") || "bm";
 const filePath = blogs[post];
 
-const backLink = document.querySelector(".blog-container > a");
-if (backLink && (post === "bm" || post === "mlp")) {
-    backLink.href = "language-model.html";
-    backLink.textContent = "← All parts of Language Model from Scratch";
-}
-
 // Keep TeX escapes and aligned row breaks intact until MathJax reads them.
 const displayMath = {
     name: "displayMath",
