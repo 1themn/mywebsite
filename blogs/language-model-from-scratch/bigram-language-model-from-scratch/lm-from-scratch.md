@@ -1,7 +1,5 @@
 # Language Model from Scratch - [Code](https://github.com/1themn/language-model-from-scratch)
 
-![hero](lm.png)
-
 ## The idea
 
 The idea behind this character-level generative model is that sequences of characters in a word like

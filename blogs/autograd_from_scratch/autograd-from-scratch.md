@@ -1,4 +1,4 @@
-# mngrad from Scratch - [Code](https://github.com/1themn/mngrad)
+# Autograd from Scratch - [Code](https://github.com/1themn/mngrad)
 
 ## The idea
 

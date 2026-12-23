@@ -1,14 +1,20 @@
 
 // All available blogs
 const blogs = {
-    "mngrad": "blogs/autograd_from_scratch/mngrad-from-scratch.md",
-    "lm": "blogs/language-model-from-scratch/lm-from-scratch.md"
+    "autograd": "blogs/autograd_from_scratch/autograd-from-scratch.md",
+    "bm": "blogs/language-model-from-scratch/bigram-language-model-from-scratch/lm-from-scratch.md",
+    "mlp": "blogs/language-model-from-scratch/mlp-language-model-from-scratch/mlp-language-model-from-scratch.md"
 };
 
 const params = new URLSearchParams(window.location.search);
-const blogName = params.get("post") || "lm";
+const post = params.get("post") || "bm";
+const filePath = blogs[post];
 
-const filePath = blogs[blogName === "makemore" ? "lm" : blogName];
+if (post === "bm" || post === "mlp") {
+    const backLink = document.querySelector(".blog-container > a");
+    backLink.href = "language-model.html";
+    backLink.textContent = "← All parts of Language Model from Scratch";
+}
 
 // Keep TeX escapes and aligned row breaks intact until MathJax reads them.
 const displayMath = {
